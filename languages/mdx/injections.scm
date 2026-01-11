@@ -17,6 +17,18 @@
 ((markdown_inline) @injection.content
  (#set! injection.language "markdown-inline"))
 
+; JSX markdown
+; ==========
+; Allow markdown (including fenced code blocks) inside JSX text.
+((jsx_text) @injection.content
+ (#set! injection.language "markdown"))
+
+; Allow markdown-inline in inline markdown, but not in code spans or fenced code blocks
+((markdown_inline) @injection.content
+    (#set! injection.language "markdown-inline")
+    (#not-has-ancestor? @injection.content fenced_code_block)
+    (#not-has-ancestor? @injection.content code_span))
+
 ; JavaScript
 ; ==========
 
